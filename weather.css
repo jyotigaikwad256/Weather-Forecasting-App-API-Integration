@@ -1,0 +1,100 @@
+@import url('https://fonts.googleapis.com');
+
+body {
+    background: #0f172a; /* Deep Space Blue */
+    background-image: radial-gradient(at 0% 0%, rgba(59, 130, 246, 0.15) 0, transparent 50%), 
+                      radial-gradient(at 50% 0%, rgba(139, 92, 246, 0.15) 0, transparent 50%);
+    font-family: 'Outfit', sans-serif;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 0;
+}
+
+/* Card Styling */
+.card {
+    background: rgba(30, 41, 59, 0.7) !important;
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.1) !important;
+    border-radius: 30px !important;
+    padding: 40px !important;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+    transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.card:hover {
+    transform: scale(1.02);
+}
+
+/* Input Styling */
+.input-group {
+    background: rgba(15, 23, 42, 0.5);
+    border-radius: 15px;
+    padding: 5px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+#cityInput {
+    background: transparent !important;
+    border: none !important;
+    color: white !important;
+    font-size: 1rem;
+    padding-left: 15px;
+}
+
+#cityInput::placeholder {
+    color: #94a3b8;
+}
+
+/* Search Button Neon Effect */
+#searchBtn {
+    background: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 100%) !important;
+    border: none !important;
+    border-radius: 12px !important;
+    font-weight: 600;
+    padding: 10px 25px !important;
+    color: white !important;
+    box-shadow: 0 4px 15px rgba(59, 130, 246, 0.4);
+}
+
+#searchBtn:hover {
+    box-shadow: 0 0 20px rgba(139, 92, 246, 0.6);
+    filter: brightness(1.1);
+}
+
+/* Weather Stats Display */
+.city {
+    font-weight: 300;
+    letter-spacing: 2px;
+    margin-top: 20px;
+    color: #94a3b8;
+}
+
+.temp {
+    font-size: 5rem;
+    font-weight: 600;
+    margin: 10px 0;
+    background: linear-gradient(to bottom, #fff, #94a3b8);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.weather p {
+    background: rgba(255, 255, 255, 0.05);
+    padding: 10px 20px;
+    border-radius: 15px;
+    font-size: 0.9rem;
+    color: #cbd5e1;
+}
+
+.weather span {
+    display: block;
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: #3b82f6;
+}
+
+
+
+

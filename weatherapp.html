@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather App</title>
+    
+    <link rel="stylesheet" href="weather.css">
+</head>
+<body class="bg-dark text-white">
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-5 card bg-secondary p-4 shadow-lg text-white">
+            <h2 class="text-center mb-4">Weather Check</h2>
+            <div class="input-group mb-3">
+               
+                <input type="text" id="cityInput" class="form-control" placeholder="Enter City Name">
+                <button class="btn btn-warning" id="searchBtn">Search</button>
+            </div>
+
+            <div class="weather text-center">
+                <h1 class="city">City Name</h1>
+                <h2 class="temp">0°C</h2>
+                <div class="d-flex justify-content-around mt-3">
+                    <p>Humidity: <span class="humidity">0%</span></p>
+                    <p>Wind: <span class="wind">0 km/h</span></p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    const apiKey = "You Api key";
+    const searchBtn = document.getElementById("searchBtn");
+    const cityInput = document.getElementById("cityInput");
+
+    async function checkWeather(city) {
+        
+        const url = "https://api.openweathermap.org/data/2.5/weather?q=" + city + "&units=metric&appid=" + apiKey;
+
+        const response = await fetch(url);
+        
+        if (response.status == 200) {
+            const data = await response.json();
+            console.log(data);
+
+           
+            document.querySelector(".city").innerHTML = data.name;
+            document.querySelector(".temp").innerHTML = Math.round(data.main.temp) + "°C";
+            document.querySelector(".humidity").innerHTML = data.main.humidity + "%";
+            document.querySelector(".wind").innerHTML = data.wind.speed + " km/h";
+        } else {
+            alert("Wrong City Name!");
+        }
+    }
+
+    
+    searchBtn.addEventListener("click", () => {
+        if (cityInput.value.trim() !== "") {
+            checkWeather(cityInput.value);
+        } else {
+            alert("First Enter City Name!");
+        }
+    });
+
+    
+    checkWeather("Mumbai");
+</script>
+</body>
+</html>
